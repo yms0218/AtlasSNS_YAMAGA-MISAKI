@@ -19,8 +19,7 @@ class FollowsController extends Controller
       //$following_id[] = $user;
       //フォローしているユーザーのidを元に投稿機能を取得
       //$posts = Post::query()->with('user')->whereIn('user_id', $following_id)->get();
-      $posts = Post::query()->whereIn('user_id', Auth::user()->follow()->pluck('followed_id'))->get();//->orWhere('id', Auth::user()->id)->latest()->get();
-
+      $posts = Post::query()->whereIn('user_id', Auth::user()->follow()->pluck('followed_id'))->where('user_id', '!=', Auth::id())->get();//->orWhere('id', Auth::user()->id)->latest()->get();
 
       return view('follows.followList', compact('posts', 'following_id'));
         //$posts = Post::get();
@@ -49,7 +48,7 @@ class FollowsController extends Controller
       $following_id = Auth::user()->follower()->pluck('followed_id')->toArray();
       //$following_id[] = $user;
       //フォローしているユーザーのidを元に投稿機能を取得
-      $posts = Post::with('user')->whereIn('user_id', $following_id)->get();
+      $posts = Post::with('user')->whereIn('user_id', $following_id)->where('user_id', '!=', Auth::id())->latest()->get();
 
       //$posts = Post::query()->whereIn('id', Auth::user()->follow->pluck('followed_id'));//->orWhere('id', Auth::user()->id)->latest()->get();
 

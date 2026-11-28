@@ -53,6 +53,23 @@ class RegisterController extends Controller
             'username' => 'required|string|min:2|max:12',
             'mail' => 'required|string|email|min:5|max:40|unique:users,mail',
             'password' => 'required|string|min:8|max:20|confirmed',
+        ],
+        [
+            'username.required' => 'ユーザー名を入力してください。',
+            'username.min'      => 'ユーザー名は2〜12文字で入力してください。',
+            'username.max'      => 'ユーザー名は2〜12文字で入力してください。',
+
+            'mail.required'    => 'メールアドレスを入力してください。',
+            'mail.email'       => 'メールアドレスの形式が正しくありません。',
+            'mail.min'         => 'メールアドレスは5〜40文字で入力してください。',
+            'mail.max'         => 'メールアドレスは5〜40文字で入力してください。',
+            'mail.unique'      => 'このメールアドレスは既に使用されています。',
+
+            'password.required' => 'パスワードを入力してください。',
+            'password.alpha_num'=> 'パスワードは半角英数字のみで入力してください。',
+            'password.min'      => 'パスワードは8〜20文字で入力してください。',
+            'password.max'      => 'パスワードは8〜20文字で入力してください。',
+            'password.confirmed'=> 'パスワード（確認）が一致しません。'
         ]);
 
             //判定

@@ -4,22 +4,41 @@
 
 <!-- フォローしている人のアイコン一覧 -->
 <div class="follow-list-header">
-<h1 class="follow-title">フォローリスト</h1>
-    <ul>
-    @foreach ($following_id as $post)
-        <li>
+
+    <h1 class="follow-title">フォローリスト</h1>
+
+    <div class="follow-icons">
+
+        @foreach ($following_id as $post)
+
             <div class="follow_icon">
-            <a href="{{ route('show', $post->id) }}" ><img src="{{ asset('storage/'.$post->images) }}" alt="フォローアイコン">
-        </a></div>
-        </li>
+
+                <a href="{{ route('show', $post->id) }}">
+
+                    <img
+                        src="{{ $post->images
+                        ? asset('storage/'.$post->images)
+                        : asset('images/icon1.png') }}"
+                        alt="フォローアイコン">
+
+                </a>
+
+            </div>
+
         @endforeach
-    </ul>
+
+    </div>
+
 </div>
+
 
 @foreach($posts as $post)
 <li class="post-block">
   <figure>
-     <img src="{{ asset('storage/'.$post->user->images) }}">
+  <img
+    src="{{ $post->user->images
+        ? asset('storage/'.$post->user->images)
+        : asset('images/icon1.png') }}">
   </figure>
 
  <div class="post-content">

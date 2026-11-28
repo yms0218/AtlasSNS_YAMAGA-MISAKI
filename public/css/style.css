@@ -376,9 +376,15 @@ section{
   /*---投稿画面---*/
 
   .send{
-    display:block;
-    margin-left:auto;
-    margin-top:15px;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .post-btn{
+    background: transparent;
+    border: none;
+    padding: 0;
   }
 
   .post-block{
@@ -386,6 +392,12 @@ section{
     padding:25px 40px;
     border-bottom:1px solid #ccc;
   }
+
+.delete-btn{
+  border:none;
+  background:none;
+  padding:0;
+}
 
 .delete-btn img{
   border:none;
@@ -443,13 +455,45 @@ section{
   width: 100%;
 }
 .modal__content{
-  background: #fff;
-  left: 50%;
-  padding: 40px;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  width: 60%;
+  background:#fff;
+  width:70%;
+  max-width:700px;
+
+  padding:40px;
+
+  position:absolute;
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+}
+
+.modal_post{
+  width:100%;
+  height:120px;
+  resize:none;
+  border:1px solid #ccc;
+  padding:15px;
+  box-sizing:border-box;
+  font-size:16px;
+}
+
+.modal-update-btn{
+  display:block;
+  margin:20px auto 0;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+
+.modal-update-btn img{
+  width:50px;
+  height:50px;
+}
+
+.modal__content form{
+  display:flex;
+  flex-direction:column;
 }
 
 /*-- 検索画面 --*/
@@ -746,33 +790,55 @@ input[type="file"]{
 .follow-list-header{
   display:flex;
   align-items:center;
-  gap:50px;
+  gap:40px;
 
   padding:30px 50px;
 
   border-bottom:8px solid #ddd;
 }
 
+/* ==================
+   フォローリスト
+================== */
 
+.follow-list-header{
+  display:flex;
+  align-items:flex-start;
+  gap:40px;
 
-.follow-icons img{
-  width:60px;
-  height:60px;
+  padding:30px 50px;
+  border-bottom:8px solid #ddd;
+}
 
-  border-radius:50%;
-
-  object-fit:cover;
+.follow-title{
+  font-size:30px;
+  white-space:nowrap;
 }
 
 .follow-icons{
   display:flex;
-
   flex-wrap:wrap;
 
-  gap:15px;
-
-  max-width:700px;
+  gap:10px;
+  max-width:600px;
 }
+
+.follow_icon{
+  display:flex;
+}
+
+.follow_icon img{
+  width:50px;
+  height:50px;
+
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.follow-list-header li{
+  border:none;
+}
+
 
 .post-header{
   display:flex;

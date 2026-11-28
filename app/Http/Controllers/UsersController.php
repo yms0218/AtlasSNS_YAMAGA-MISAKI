@@ -74,7 +74,29 @@ class UsersController extends Controller
                     'password' => 'required|string|min:8|max:20|confirmed',
                     'password_confirmation' => 'required|string|min:8|max:20',
                     'bio' => 'required|max:150'
-                ]);
+                ],
+                [
+                    'username.required'   => 'ユーザー名を入力してください。',
+                    'username.min'        => 'ユーザー名は2文字以上12文字以内で入力してください。',
+                    'username.max'        => 'ユーザー名は2文字以上12文字以内で入力してください。',
+
+                    'email.required'      => 'メールアドレスを入力してください。',
+                    'email.min'           => 'メールアドレスは5文字以上40文字以内で入力してください。',
+                    'email.max'           => 'メールアドレスは5文字以上40文字以内で入力してください。',
+                    'email.unique'        => 'このメールアドレスは既に使用されています。',
+                    'email.email'         => 'メールアドレスの形式が正しくありません。',
+
+                    'password.required'   => 'パスワードを入力してください。',
+                    'password.alpha_num'   => 'パスワードを英数字で入力してください。',
+                    'password.min'        => 'パスワードは8文字以上20文字以内で入力してください。',
+                    'password.max'        => 'パスワードは8文字以上20文字以内で入力してください。',
+                    'password.confirmed'  => 'パスワード（確認）が一致しません。',
+
+                    'bio.max'          => '自己紹介は150文字以内で入力してください。',
+
+                    'icon_image.mimes'      => '・アイコンは jpg、png、bmp、gif、svg の画像のみアップロードできます。'
+                ]
+            );
                 $this->validate($request, [
                     'images' => [
                         // 必須
