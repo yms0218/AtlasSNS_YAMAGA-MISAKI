@@ -1,6 +1,8 @@
+
 @extends('layouts.login')
 
 @section('content')
+
 <div class="follow-list-header">
 
     <h1 class="follow-title">フォロワーリスト</h1>
@@ -10,15 +12,29 @@
         @foreach ($posts as $follow)
 
             <div class="follow_icon">
+
                 <a href="{{ route('show', $follow->user->id) }}">
 
-                    <img
-                      src="{{ $follow->user->images
-                        ? asset('storage/'.$follow->user->images)
-                        : asset('images/icon1.png') }}"
-                      alt="フォロワーアイコン">
+                    @if(!empty($follow->user->images))
+
+                        {{-- 登録済みアイコン --}}
+                        <img
+                            src="{{ asset('storage/'.$follow->user->images) }}"
+                            alt="フォロワーアイコン"
+                        >
+
+                    @else
+
+                        {{-- デフォルトアイコン --}}
+                        <img
+                            src="{{ asset('images/icon1.png') }}"
+                            alt="デフォルトアイコン"
+                        >
+
+                    @endif
 
                 </a>
+
             </div>
 
         @endforeach
@@ -27,22 +43,53 @@
 
 </div>
 
+
+{{-- フォロワーの投稿一覧 --}}
 @foreach($posts as $post)
+
 <li class="post-block">
-  <figure>
-     <img src="{{ asset('storage/'.$post->user->images) }}">
-  </figure>
 
- <div class="post-content">
+    <figure>
 
-    <div class="post-header">
-      <div class="post-name">{{ $post->user->username }}</div>
-      <div class="post-date">{{ $post->created_at }}</div>
+        @if(!empty($post->user->images))
+
+            <img
+                src="{{ asset('storage/'.$post->user->images) }}"
+                alt="プロフィール画像"
+            >
+
+        @else
+            <img
+                src="{{ asset('images/icon1.png') }}"
+                alt="デフォルトアイコン"
+            >
+
+        @endif
+
+    </figure>
+
+    <div class="post-content">
+
+        <div class="post-header">
+
+            <div class="post-name">
+                {{ $post->user->username }}
+            </div>
+
+            <div class="post-date">
+                {{ $post->created_at }}
+            </div>
+
+        </div>
+
+        <div class="post-text">
+            {{ $post->post }}
+        </div>
+
     </div>
 
-      <div class="post-text">{{ $post->post }}</div>
-
- </div>
-@endforeach
 </li>
+
+@endforeach
+
 @endsection

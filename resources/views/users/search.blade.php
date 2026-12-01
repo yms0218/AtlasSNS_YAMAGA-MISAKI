@@ -4,13 +4,13 @@
 <div class="container">
   {!! Form::open(['url' => 'users.search']) !!}
     @csrf
-    <h2 class="page-header"></h2>
-    <div class="form-group">
+    <div class="search-area">
      {!! Form::input('text', 'newPost', null, ['required', 'class' => 'form-control', 'placeholder' => 'ユーザー名']) !!}
-    </div>
-    <button type="submit"><img class="send" src="images/search.png" width="55" height="55"></button> <!-- input submit -->
+    <button type="submit" class="search-icon"> <img src="{{ asset('images/search.png') }}" width="40" height="40"></button> <!-- input submit -->
   {!! Form::close() !!}
-  <p class="word">検索ワード：{{ $search }}</p>
+  <p class="word">{{ $search }}</p>
+  </div>
+
   <ul>
 
 

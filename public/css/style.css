@@ -10,6 +10,9 @@ header{
   align-items: center;
   padding: 0 30px;
   justify-content: space-between;
+  /* 追加 */
+  position: relative;
+  z-index: 1000;
 }
 
 .header-right{
@@ -24,8 +27,12 @@ header{
 
 .user_name{
   margin-left:auto;
-  margin-right:20px;
+  margin-right:10px;
+  margin-top: 12px;
+  font-size:16px;
+  font-weight: normal;
   color:#fff;
+  white-space:nowrap;
 }
 
 
@@ -79,6 +86,7 @@ header{
   width:60px;
   height:60px;
   border-radius:50%;
+  object-fit: cover;
 }
 
 .post-block figure{
@@ -179,6 +187,13 @@ header{
 }
 
 /* アコーディオンメニュー */
+/* アコーディオン全体 */
+.accordion-container {
+  position: static;
+  display: flex;
+  align-items: center;
+}
+
 .menu-btn .menu{
   text-align: right;
   position: relative;
@@ -187,48 +202,19 @@ header{
 
 .accordion-title{
   display: flex;
-  position: relative;
+  align-items: center;
+
+  /* ヘッダーを基準にする */
+  position: static;
 
   border-top: none;
-
-}
-
-.accordion-switch.open:after {
-  /* transform: rotate(270deg); */
-  transform: translateY(140%) rotate(270deg);
-  transition: 0.1s;
-}
-
-.accordion-contents {
-  display: none;
-  position: absolute;
-  width: 100%;
-  top: 60px;
-  left: -64px;
-  z-index: 1;
-  border: #000;
-}
-
-
-.accordion-contents li {
-  white-space: nowrap;
-  /* ↑↑折り返さないよう設定 */
-  text-align: center;
-  border: solid 1px;
-  height: 11vh;
-  width: 20vw;
-  /* background-color: #186AC9; */
-}
-
-.accordion-title p{
-  transition: 0.3s;
 }
 
 .menu-btn{
   position: relative;
-  width: 35px;
-  height: 35px;
-  margin: 0 15px 0 20px;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px;
   padding: 0;
 
     /* デフォルトのボタン装飾をリセット */
@@ -241,17 +227,22 @@ header{
 
     color: #fff;
     cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .menu-btn::after{
   content: '＜';
+  font-size:18px;
   position: absolute;
   display: block;
   margin: 0;
   padding: 0;
   list-style: none;
-  margin-bottom: 1px;
-  top: 3%;
+  margin-bottom: 2px;
+  top: 0%;
+  right: 30%;
   transform: rotate(-90deg);
 }
 
@@ -277,7 +268,7 @@ header{
   position: absolute;
   top: 100%;
   right: 0;
-  width: 280px;
+  width: 240px;
   height: auto;
   margin: 0;
   padding: 0;
@@ -296,7 +287,7 @@ header{
 .menu li {
   display: block;
   width: 100%;
-  height: 83px;
+  height: 70px;
   padding: 0;
   margin: 0;
   border: none;
@@ -316,7 +307,7 @@ header{
   color: #888;
   background: #fff;
   text-decoration: none;
-  font-size: 22px;
+  font-size: 18px;
   box-sizing: border-box;
 }
 
@@ -344,8 +335,6 @@ header{
 
 
 /* 追加記述 */
-#index.blade.php
-
 section{
     background-color:#ccd8ff;
     padding:50px 0;
@@ -369,9 +358,16 @@ section{
     justify-content:space-between;
     align-items:flex-start;
   }
-
+  /* 投稿者名 */
   .post-name{
     margin-bottom:10px;
+    font-size:14px;
+    color:#333;
+  }
+  /* 投稿内容 */
+  .post-text{
+    font-size:14px;
+    color:#333;
   }
   /*---投稿画面---*/
 
@@ -419,7 +415,7 @@ section{
 .post-content td{
   text-align:right;
 }
-
+/* タイムスタンプ */
 .post-content > div:first-child div:last-child{
   color:#666;
   font-size:14px;
@@ -487,8 +483,8 @@ section{
 }
 
 .modal-update-btn img{
-  width:50px;
-  height:50px;
+  width:40px;
+  height:40px;
 }
 
 .modal__content form{
@@ -498,7 +494,7 @@ section{
 
 /*-- 検索画面 --*/
 .word{
-  margin:30px 0;
+  margin:20px 0 30px;
   font-size:18px;
   font-weight:bold;
   color:#333;
@@ -506,14 +502,14 @@ section{
 
 /*-- ユーザー検索 --*/
 .user-list{
-  width:90%;
+  width:80%;
   margin:30px auto;
   border-collapse:collapse;
 }
 
 .user-list tr{
-  height: 90px;
-  border-bottom:1px solid #eee;
+  height: 80px;
+  border-bottom:none;
 }
 
 .user-list td{
@@ -521,7 +517,8 @@ section{
 }
 
 .user-list td:first-child{
-  width:100px;
+  width:70px;
+  text-align:center;
 }
 
 .user-list td:first-child img{
@@ -532,41 +529,14 @@ section{
 }
 
 .user-list td:nth-child(2){
-  width:60%;
-  font-size:20px;
+  width:20%;
+  font-size:15px;
+  padding-left:10px;
 }
 
 .user-list td:last-child{
-  text-align:right;
-}
-.user-list{
-  width:90%;
-  margin:30px auto;
-  border-collapse:collapse;
-}
-
-.user-list td{
-  vertical-align:middle;
-}
-
-.user-list td:first-child{
-  width:80px;
-}
-
-.user-list td:first-child img{
-  width:50px;
-  height:50px;
-  border-radius:50%;
-  object-fit:cover;
-}
-
-.user-list td:nth-child(2){
-  width:60%;
-  font-size:20px;
-}
-
-.user-list td:last-child{
-  text-align:right;
+  width:110px;
+  text-align:center;
 }
 
 .follow-btn{
@@ -597,10 +567,10 @@ section{
 
 .container .form-control{
   max-width:400px;
-  height:40px;
-
+  height:35px;
+  width:250px;
   border:1px solid #ccc;
-  font-size:16px;
+  font-size:15px;
 }
 
 .user-list img{
@@ -612,7 +582,8 @@ section{
 
 .user-list form{
   position:static;
-  display:block;
+  display:flex;
+  justify-content:center;
 }
 
 /* ==================
@@ -718,7 +689,7 @@ input[type="file"]{
 }
 
 .profile-row span:last-child{
-  font-size:20px;
+  font-size:15px;
 }
 
 .profile-right{
@@ -777,11 +748,11 @@ input[type="file"]{
 
 .profile-label{
   width:150px;
-  font-size:18px;
+  font-size:15px;
 }
 
 .profile-value{
-  font-size:18px;
+  font-size:15px;
 }
 
 /* ==================
@@ -846,4 +817,34 @@ input[type="file"]{
   justify-content:space-between;
 
   margin-bottom:10px;
+}
+
+/* 編集モーダルのエラー表示 */
+.error-message {
+  color: #e74c5b;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* モーダルの表示位置 */
+.modal {
+  z-index: 1000;
+}
+
+/* 編集モーダル */
+.modal__content {
+  box-sizing: border-box;
+}
+
+.search-area{
+  display:flex;
+  align-items:center;
+  padding:20px 0;
+  gap:10px;
+}
+
+.search-icon{
+  background:none;
+  border:none;
+  padding:0;
 }

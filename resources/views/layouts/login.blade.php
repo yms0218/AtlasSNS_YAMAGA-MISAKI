@@ -25,7 +25,7 @@
     <header>
         <h1><a href="/top">
             <figure class="atlas">
-            <img src="images/atlas.png" alt="Atlas" width="120" height="45" >
+            <img src="{{ asset('images/atlas.png') }}" alt="Atlas" width="120" height="45" >
             </figure>
         </a></h1>
 
@@ -51,9 +51,13 @@
         </div>
         </div>
 
-        <div class="icon">
-        <img src="{{ asset('/storage/images/' .Auth::user()->images) }}">
-        </div>
+        <figure class="icon">
+            @if(!empty(Auth::user()->images))
+              <img src="{{ asset('/storage/images/' .Auth::user()->images) }}">
+              @else
+              <img src="{{ asset('images/icon1.png') }}">
+            @endif
+        </figure>
     </header>
 
     <div id="row">

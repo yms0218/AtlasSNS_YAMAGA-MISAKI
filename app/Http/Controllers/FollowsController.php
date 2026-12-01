@@ -15,13 +15,14 @@ class FollowsController extends Controller
     //
 
     public function followList(){
-        $following_id = Auth::user()->follow()->get();
+        $following_id = Auth::user()->follow()->pluck('followed_id');
       //$following_id[] = $user;
       //フォローしているユーザーのidを元に投稿機能を取得
+      $followingUsers = User::whereIn('id', $following_id)->get();
       //$posts = Post::query()->with('user')->whereIn('user_id', $following_id)->get();
-      $posts = Post::query()->whereIn('user_id', Auth::user()->follow()->pluck('followed_id'))->where('user_id', '!=', Auth::id())->get();//->orWhere('id', Auth::user()->id)->latest()->get();
+      $posts = Post::with('user')->whereIn('user_id', $following_id)->latest()->get();//->orWhere('id', Auth::user()->id)->latest()->get();
 
-      return view('follows.followList', compact('posts', 'following_id'));
+      return view('follows.followList', compact('posts', 'followingUsers'));
         //$posts = Post::get();
 
         //if(!empty($unfollow)){
