@@ -1,51 +1,74 @@
+
 @extends('layouts.login')
 
 @section('content')
-<div class="container">
-    <!-- /topに値を送る -->
-    <figure class="profile-icon">
-    <img src="{{ asset('images/'.Auth::user()->images) }}">
-    </figure>
-</div>
-
 
 @if($errors->any())
     <div class="alert alert-danger">
-      <ul>
-        @foreach($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-      </ul>
+        <ul>
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 
 <div class="profile-edit">
-<div class="profile-row">
-{!! Form::open(['url' => '/users.profile' ,'files' => true]) !!}
-{{ Form::label('ユーザー名') }}
-{{ Form::text('username', (Auth::user()->username), ['class' => 'input']) }}</div>
 
-<div class="profile-row">
-{{ Form::label('メールアドレス') }}
-{{ Form::text('mail',(Auth::user()->mail),['class' => 'input']) }}</div>
+    {!! Form::open(['url' => '/users.profile', 'files' => true]) !!}
 
-<div class="profile-row">
-{{ Form::label('パスワード') }}
-{{ Form::password('password',['class' => 'input']) }}</div>
+    {{-- ユーザー名 --}}
+    <div class="profile-row profile-row-username">
 
-<div class="profile-row">
-{{ Form::label('パスワード確認') }}
-{{ Form::password('password_confirmation',['class' => 'input']) }}</div>
+        {{-- プロフィールアイコン --}}
+        <figure class="profile-icon">
+            <img src="{{ asset('storage/' . Auth::user()->images) }}"
+                 alt="プロフィールアイコン">
+        </figure>
 
-<div class="profile-row">
-{{ Form::label('自己紹介') }}
-{{ Form::text('bio',(Auth::user()->bio),['class' => 'input']) }}</div>
+        {{ Form::label('username', 'ユーザー名') }}
+        {{ Form::text('username', Auth::user()->username, ['class' => 'input']) }}
 
-<div class="profile-row">
-{{ Form::label('アイコン画像' )}}
-{{ Form::file('images',null,['class' => 'input']) }}</div>
-<button class="profile-update">更新</button>
-{!! Form::close() !!}
+    </div>
+
+    {{-- メールアドレス --}}
+    <div class="profile-row offset-row">
+        {{ Form::label('mail', 'メールアドレス') }}
+        {{ Form::text('mail', Auth::user()->mail, ['class' => 'input']) }}
+    </div>
+
+    {{-- パスワード --}}
+    <div class="profile-row offset-row">
+        {{ Form::label('password', 'パスワード') }}
+        {{ Form::password('password', ['class' => 'input']) }}
+    </div>
+
+    {{-- パスワード確認 --}}
+    <div class="profile-row offset-row">
+        {{ Form::label('password_confirmation', 'パスワード確認') }}
+        {{ Form::password('password_confirmation', ['class' => 'input']) }}
+    </div>
+
+    {{-- 自己紹介 --}}
+    <div class="profile-row offset-row">
+        {{ Form::label('bio', '自己紹介') }}
+        {{ Form::text('bio', Auth::user()->bio, ['class' => 'input']) }}
+    </div>
+
+    {{-- アイコン画像 --}}
+      <div class="profile-row offset-row">
+        {{ Form::label('images', 'アイコン画像') }}
+
+        <div class="file-box">
+         {{ Form::file('images', ['class' => 'input']) }}
+        </div>
+      </div>
+
+    {{-- 更新ボタン --}}
+    <button type="submit" class="profile-update">更新</button>
+
+    {!! Form::close() !!}
+
 </div>
 
 @endsection

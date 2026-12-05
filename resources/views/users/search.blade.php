@@ -20,7 +20,16 @@
 <table class="user-list">
   @foreach($users as $user)
 <tr>
-  <td><img src="{{asset('images/'.$user->images)}}" alt="ユーザーアイコン"></td>
+  <td>
+    <figure class="icon">
+      @if(!empty(Auth::user()->images))
+         <img src="{{ asset('storage/' . Auth::user()->images) }}">
+        @else
+         <img src="{{ asset('images/icon1.png') }}">
+      @endif
+    </figure>
+
+  </td>
   <td>{{$user->username}}</td>
   <td>
     @if (auth()->user()->isFollowing($user->id))

@@ -53,7 +53,7 @@
 
         <figure class="icon">
             @if(!empty(Auth::user()->images))
-              <img src="{{ asset('/storage/images/' .Auth::user()->images) }}">
+              <img src="{{ asset('storage/' . Auth::user()->images) }}">
               @else
               <img src="{{ asset('images/icon1.png') }}">
             @endif
@@ -92,7 +92,7 @@
     <footer>
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </body>
 </html>

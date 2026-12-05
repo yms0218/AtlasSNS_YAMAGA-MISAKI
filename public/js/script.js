@@ -1,3 +1,4 @@
+//console.log('script.js 読み込み成功');
 $('.menu-btn').on('click', function () {
     //クリックでコンテンツを開閉
     $(this).next().slideToggle(200);

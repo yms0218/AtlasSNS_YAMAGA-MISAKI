@@ -9,11 +9,11 @@
     <div class="form-group">
 
     <figure class="icon">
-        @if(!empty(Auth::user()->images))
-          <img src="{{ asset('storage/'. Auth::user()->images) }}">
-            @else
-          <img src="{{ asset('images/icon1.png') }}">
-        @endif
+      @if(!empty(Auth::user()->images))
+         <img src="{{ asset('storage/' . Auth::user()->images) }}">
+        @else
+         <img src="{{ asset('images/icon1.png') }}">
+      @endif
     </figure>
         {{ Form::input('text','newPost',null,['required', 'class' => 'form-control', 'placeholder' => '投稿内容を入力してください'])}}
     <input type="image" src="{{ asset('images/post.png') }}" alt="投稿" width="40" height="40" class="post-btn"></input>
@@ -26,9 +26,9 @@
     <li class="post-block">
     <figure>
       @if(!empty($list->user->images))
-       <img src="{{ asset('storage/'. $list->user->images) }}" alt="">
+         <img src="{{ asset('storage/' . $list->user->images) }}">
        @else
-       <img src="{{ asset('images/icon1.png') }}" alt="">
+         <img src="{{ asset('images/icon1.png') }}">
       @endif
     </figure>
       <div class="post-content">
