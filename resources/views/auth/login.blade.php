@@ -1,22 +1,23 @@
 @extends('layouts.logout')
 
 @section('content')
-<!-- 適切なURLを入力してください -->
-{!! Form::open(['url' => '/login']) !!}
 
-<section>
-<h2>AtlasSNSへようこそ</h2>
+<form method="POST" action="/login">
+    @csrf
 
-{{ Form::label('メールアドレス') }}
-{{ Form::text('mail',null,['class' => 'input']) }}
-{{ Form::label('パスワード') }}
-{{ Form::password('password',['class' => 'input']) }}
+    <section>
+        <h2>AtlasSNSへようこそ</h2>
 
-<button class="btn btn-danger">ログイン</button>
+        <label>メールアドレス</label>
+        <input type="text" name="mail" class="input">
 
-<p><a href="/register">新規ユーザーの方はこちら</a></p>
+        <label>パスワード</label>
+        <input type="password" name="password" class="input">
 
-</section>
-{!! Form::close() !!}
+        <button type="submit" class="btn btn-danger">ログイン</button>
+
+        <p><a href="/register">新規ユーザーの方はこちら</a></p>
+    </section>
+</form>
 
 @endsection

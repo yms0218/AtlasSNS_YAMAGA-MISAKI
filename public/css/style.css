@@ -37,9 +37,11 @@ header{
 
 
 
-.icon {
-  padding-right: 30px;
+.icon{
+  padding-right:15px;
+  margin:0;
 }
+
 /*p {
     color: #f7ecf1;
 }*/
@@ -178,6 +180,13 @@ header{
   white-space: nowrap;
   margin-top: 2rem;
   margin-right: -5rem;
+}
+
+.icon img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
 }
 
 #head .icon img {
